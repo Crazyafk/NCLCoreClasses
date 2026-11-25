@@ -23,6 +23,7 @@ std::map<std::string, TextureLoadFunction> TextureLoader::fileHandlers;
 
 bool TextureLoader::LoadTexture(const std::string& filename, char*& outData, uint32_t& width, uint32_t& height, uint32_t& channels, uint32_t& flags) {
 	if (filename.empty()) {
+		std::cout << __FUNCTION__ << ": Filename empty!\n";
 		return false;
 	}
 
@@ -54,6 +55,7 @@ bool TextureLoader::LoadTexture(const std::string& filename, char*& outData, uin
 		outData = (char*)texData;
 		return true;
 	}
+	std::cout << __FUNCTION__ << ": File " << filename << " failed to load!\n";
 
 	return false;
 }
