@@ -96,7 +96,7 @@ namespace NCL {
 
 		virtual void UpdateTitle() {}
 
-		virtual bool InternalUpdate() = 0;
+		virtual bool InternalUpdate() { return false; };
 
 		WindowEventHandler eventHandler;
 
