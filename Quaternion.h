@@ -42,6 +42,8 @@ namespace NCL::Maths {
 		Quaternion	Conjugate() const;
 		void		CalculateW();	//builds 4th component when loading in shortened, 3 component quaternions
 
+		static Vector3 RotateVector(const Vector3& v, const Quaternion& q);
+
 		static Quaternion EulerAnglesToQuaternion(float pitch, float yaw, float roll);
 		static Quaternion AxisAngleToQuaterion(const Vector3& vector, float degrees);
 

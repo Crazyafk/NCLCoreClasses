@@ -157,6 +157,13 @@ Quaternion Quaternion::Slerp(const Quaternion &from, const Quaternion &to, float
 	return q;
 }
 
+//https://gamedev.stackexchange.com/a/50545
+Vector3 Quaternion::RotateVector(const Vector3& v, const Quaternion& q) {
+	Quaternion p = Quaternion(v, 0);
+	Quaternion pRot = q * p * q.Conjugate();
+	return (Vector3(pRot.x, pRot.y, pRot.z));
+}
+
 //http://en.wikipedia.org/wiki/Conversion_between_quaternions_and_Euler_angles
 //Verified! Different values to above, due to difference between x/z being 'forward'
 Vector3 Quaternion::ToEuler() const {
