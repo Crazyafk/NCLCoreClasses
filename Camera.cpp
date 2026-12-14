@@ -71,6 +71,7 @@ Camera& Camera::LookTowards(Vector3 target) {
 	
 	float xzDiff = Maths::Vector::Length(Vector2(diff.x, diff.z));
 	pitch = Maths::RadiansToDegrees(atan2(diff.y, xzDiff));
+	if (target.y < position.y) pitch = -pitch;
 
 	return *this;
 }
