@@ -55,8 +55,11 @@ namespace NCL {
 			return *this;
 		}
 
-		Camera& SetController(const Controller& c) {
+		Camera& SetController(const Controller& c, bool ctrlPos = true, bool ctrlPitch = true, bool ctrlYaw = true) {
 			activeController = &c;
+			controllerDoPosition = ctrlPos;
+			controllerDoPitch = ctrlPitch;
+			controllerDoYaw = ctrlYaw;
 			return *this;
 		}
 
@@ -96,6 +99,9 @@ namespace NCL {
 		float	speed;
 
 		const Controller* activeController = nullptr;
+		bool controllerDoPosition = true; //false if a character object is being controlled: character moves camera behind them
+		bool controllerDoPitch = true;
+		bool controllerDoYaw = true;
 	};
 
 	class OrhographicCamera : public Camera {

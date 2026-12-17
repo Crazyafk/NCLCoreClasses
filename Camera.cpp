@@ -9,24 +9,24 @@ Should be done once per frame! Pass it the msec since
 last frame (default value is for simplicities sake...)
 */
 void Camera::UpdateCamera(float dt) {
-	if (!activeController) {
-		return;
+	if (!activeController) return;
+
+	if (controllerDoPitch) {
+		pitch -= activeController->GetNamedAxis("YLook");
+		pitch = std::clamp(-90.0f, pitch, 90.0f); //Bounds check the pitch, to be between straight up and straight down ;)
+	}
+	
+	if (controllerDoYaw) {
+		yaw -= activeController->GetNamedAxis("XLook");
+		if (yaw < 0) {
+			yaw += 360.0f;
+		}
+		if (yaw > 360.0f) {
+			yaw -= 360.0f;
+		}
 	}
 
-	//Update the mouse by how much
-	pitch	-= activeController->GetNamedAxis("YLook");
-	yaw		-= activeController->GetNamedAxis("XLook");
-
-	//Bounds check the pitch, to be between straight up and straight down ;)
-	pitch = std::min(pitch, 90.0f);
-	pitch = std::max(pitch, -90.0f);
-
-	if (yaw <0) {
-		yaw += 360.0f;
-	}
-	if (yaw > 360.0f) {
-		yaw -= 360.0f;
-	}
+	if (!controllerDoPosition) return;
 
 	float frameSpeed = speed * dt;
 
