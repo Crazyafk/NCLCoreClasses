@@ -76,6 +76,27 @@ Camera& Camera::LookTowards(Vector3 target) {
 	return *this;
 }
 
+// Alternative to LookTowards(), that sets camera position based on its rotation, not the other way round.
+Camera& Camera::PositionToLookTowards(Vector3 target, float distance) {
+	float y = sin(Maths::DegreesToRadians(pitch)) * distance;
+	float h = cos(Maths::DegreesToRadians(pitch)) * distance;
+
+	float x = sin(Maths::DegreesToRadians(yaw)) * h;
+	float z = cos(Maths::DegreesToRadians(yaw)) * h;
+
+	x = abs(x);
+	y = abs(y);
+	z = abs(z);
+	if (180 < yaw && yaw < 360) x = -x;		// Looking in +X direction
+	if (pitch > 0) y = -y;					// Looking up (+Y)
+	if (90 < yaw && yaw < 270) z = -z;		// Looking in +Z direction
+
+	Vector3 offset = Vector3(x, y, z);
+	SetPosition(target + offset);
+
+	return *this;
+}
+
 Matrix4 PerspectiveCamera::BuildProjectionMatrix(float currentAspect) const {
 	return Matrix::Perspective(nearPlane, farPlane, currentAspect, fov);
 }

@@ -89,6 +89,8 @@ namespace NCL {
 
 		Camera& LookTowards(Vector3 target);
 
+		Camera& PositionToLookTowards(Vector3 target, float distance);
+
 	protected:
 		float	nearPlane;
 		float	farPlane;
